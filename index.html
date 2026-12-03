@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15305c">
+<meta name="description" content="Nutritool: optimasi gramasi menu MBG berbasis gizi termakan, pagu, dan jejak karbon untuk ahli gizi SPPG.">
+<title>Nutritool · Gramasi MBG Berbasis Gizi Termakan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--navy:#15305c;--red:#a31621;--orange:#c8771a;--green:#2e7d4f;--gray:#5f6672;--light:#f1f2f4;--line:#dde1e7;--ink:#1d2433;--bg:#f6f7f9;
+--tn:#eef2f8;--tr:#fbedee;--to:#fff4e6;--tg:#eaf5ee}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;position:relative;padding-bottom:84px;box-shadow:0 0 0 1px var(--line)}
+header{background:var(--navy);color:#fff;padding:16px 18px 14px;position:sticky;top:0;z-index:5}
+header .row{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:20px;letter-spacing:.2px}.brand span{color:#f2b8bd}
+.sub{font-size:12px;opacity:.85;margin-top:2px}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+main{padding:14px 14px 0}
+.card{border:1.6px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden}
+.card h3{margin:0;padding:10px 14px;font-size:14px;color:#fff;background:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.card h3.o{background:var(--orange)}.card h3.g{background:var(--green)}.card h3.r{background:var(--red)}.card h3.k{background:var(--gray)}
+.card .in{padding:12px 14px}
+.muted{color:var(--gray);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{border-radius:12px;padding:10px 12px;border:1.6px solid var(--line)}
+.kpi .l{font-size:11.5px;color:var(--gray)}.kpi .v{font-size:20px;font-weight:700}
+.kpi.g{border-color:var(--green);background:var(--tg)}.kpi.g .v{color:var(--green)}
+.kpi.o{border-color:var(--orange);background:var(--to)}.kpi.o .v{color:var(--orange)}
+.kpi.n{border-color:var(--navy);background:var(--tn)}.kpi.n .v{color:var(--navy)}
+.kpi.r{border-color:var(--red);background:var(--tr)}.kpi.r .v{color:var(--red)}
+label{font-size:12px;color:var(--gray);display:block;margin:8px 0 4px}
+select,input{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1.6px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;border:0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--red);cursor:pointer;margin-top:10px}
+.btn.n{background:var(--navy)}.btn.g{background:var(--green)}.btn.l{background:var(--light);color:var(--navy)}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;color:var(--gray);font-weight:600}
+td.r,th.r{text-align:right}
+.bar{height:10px;border-radius:6px;background:var(--light);overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;border-radius:6px}
+.chip{display:inline-block;border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:700;color:#fff}
+.chip.g{background:var(--green)}.chip.o{background:var(--orange)}.chip.r{background:var(--red)}.chip.k{background:#8a919c}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.6px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;font:inherit;font-size:11px;padding:9px 2px 10px;color:var(--gray);cursor:pointer}
+nav button b{display:block;font-size:18px;line-height:1.1;margin-bottom:2px}
+nav button.on{color:var(--navy);font-weight:700}
+nav button.on b{color:var(--red)}
+.tab{display:none}.tab.on{display:block}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.cmp div{border-radius:10px;padding:8px;text-align:center;font-size:11px;border:1.4px solid var(--line)}
+.cmp div b{display:block;font-size:15px}
+.note{font-size:12px;background:var(--light);border-radius:10px;padding:9px 11px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:9}
+.toast.on{opacity:1}
+svg text{font-family:Poppins,sans-serif}
+.label-print{border:2px dashed var(--navy);border-radius:12px;padding:10px 12px;margin-top:8px}
+@media print{nav,header .pill,.btn,.noprint{display:none!important}.app{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="row"><div><div class="brand">Nutri<span>tool</span></div><div class="sub">Gramasi MBG dari gizi yang termakan</div></div>
+  <div class="pill" id="hdrSppg">SPPG Surabaya 01</div></div>
+</header>
+<main>
+
+<!-- BERANDA -->
+<section class="tab on" id="t-home">
+  <div class="card"><h3>Ringkasan hari ini <span id="hDay">Hari 1</span></h3><div class="in">
+    <div class="grid2">
+      <div class="kpi g"><div class="l">Energi termakan</div><div class="v" id="kE">-</div></div>
+      <div class="kpi g"><div class="l">Sayur termakan</div><div class="v" id="kS">-</div></div>
+      <div class="kpi o"><div class="l">Biaya bahan per porsi</div><div class="v" id="kC">-</div></div>
+      <div class="kpi n"><div class="l">Emisi per porsi</div><div class="v" id="kF">-</div></div>
+    </div>
+    <div class="note" id="homeNote">Memuat...</div>
+  </div></div>
+  <div class="card"><h3 class="k">Skala SPPG per hari layanan</h3><div class="in">
+    <label>Jumlah porsi per hari</label><input type="number" id="porsi" value="2500" min="100" step="100">
+    <table style="margin-top:8px"><tbody id="scaleTb"></tbody></table>
+    <div class="muted" style="margin-top:6px">Dibandingkan cara menaikkan seluruh porsi secara merata.</div>
+  </div></div>
+  <div class="card"><h3 class="g">Cara kerja</h3><div class="in" style="font-size:13px">
+    <b>1</b> Pilih menu dan harga pasar setempat. <b>2</b> Nutritool menghitung gramasi yang memenuhi gizi <i>setelah</i> sisa, dalam pagu, dengan emisi terendah. <b>3</b> Masukkan timbangan sisa tiap bulan, koefisien diperbarui otomatis.
+  </div></div>
+</section>
+
+<!-- MENU -->
+<section class="tab" id="t-menu">
+  <div class="card"><h3>Menu dan harga <span id="mDay"></span></h3><div class="in">
+    <div class="row2"><div><label>Hari siklus</label><select id="day"></select></div>
+    <div><label>Wilayah harga</label><select id="region"><option value="sby">Surabaya (Pasar Surya 26/11/2026)</option><option value="timur">Wilayah timur (×1,2–1,75)</option><option value="naik">Harga naik 20%</option><option value="turun">Harga turun 20%</option></select></div></div>
+    <div class="row2"><div><label>Lauk hewani (dikunci 1,5 penukar)</label><select id="hew"></select></div><div><label>Lauk nabati</label><select id="nab"></select></div></div>
+    <div class="row2"><div><label>Sayur 1</label><select id="s1"></select></div><div><label>Sayur 2</label><select id="s2"></select></div></div>
+    <label>Buah</label><select id="buah"></select>
+    <label>Harga per kg yang dipakai (bisa diubah)</label>
+    <table><tbody id="priceTb"></tbody></table>
+    <button class="btn" id="btnRun">Hitung gramasi</button>
+  </div></div>
+</section>
+
+<!-- HASIL -->
+<section class="tab" id="t-hasil">
+  <div class="card"><h3>Gramasi optimal per porsi <span id="rTag"></span></h3><div class="in">
+    <table><thead><tr><th>Komponen</th><th class="r">Acuan</th><th class="r">Nutritool</th></tr></thead><tbody id="gramTb"></tbody></table>
+    <div class="label-print" id="labelBox"></div>
+    <div class="row2 noprint"><button class="btn n" id="btnPrint">Cetak label takaran</button><button class="btn l" id="btnCsv">Unduh CSV</button></div>
+  </div></div>
+  <div class="card"><h3 class="g">Gizi termakan</h3><div class="in" id="meters"></div></div>
+  <div class="card"><h3 class="o">Tiga cara menutup celah gizi</h3><div class="in">
+    <div class="cmp" id="cmp"></div>
+    <div class="note" id="cmpNote"></div>
+  </div></div>
+</section>
+
+<!-- DATA SISA -->
+<section class="tab" id="t-sisa">
+  <div class="card"><h3 class="g">Input timbangan sisa bulanan</h3><div class="in">
+    <div class="muted">Isi total kg tersaji dan kg sisa per kelompok, sesuai pendataan Pasal 6 Peraturan BGN Nomor 1 Tahun 2026.</div>
+    <table style="margin-top:6px"><thead><tr><th>Kelompok</th><th>Tersaji kg</th><th>Sisa kg</th><th class="r">Sisa %</th></tr></thead><tbody id="wasteTb"></tbody></table>
+    <button class="btn g" id="btnUpd">Perbarui koefisien</button>
+    <button class="btn l" id="btnReset">Kembali ke koefisien dasar</button>
+  </div></div>
+  <div class="card"><h3>Rapor koefisien sisa</h3><div class="in" id="rapor"></div></div>
+</section>
+
+<!-- SIKLUS -->
+<section class="tab" id="t-siklus">
+  <div class="card"><h3>Siklus lima hari</h3><div class="in">
+    <button class="btn n" id="btnCycle">Optimalkan seluruh siklus</button>
+    <div id="cycleOut" style="margin-top:10px"></div>
+  </div></div>
+  <div class="card"><h3 class="k">Pengaturan</h3><div class="in">
+    <div class="row2"><div><label>Pagu bahan pangan (Rp)</label><input type="number" id="pagu" value="10000" step="500"></div>
+    <div><label>Target AKG makan siang</label><select id="akg"><option value="0.30">30%</option><option value="0.35">35%</option></select></div></div>
+    <div class="row2"><div><label>Target sayur termakan (g)</label><input type="number" id="sayurT" value="90" step="5"></div>
+    <div><label>Nama SPPG</label><input id="sppg" value="SPPG Surabaya 01"></div></div>
+    <div class="note">Sumber: AKG Permenkes 28/2019, bahan penukar PGS 2014, harga Pasar Surya Surabaya, faktor emisi Poore &amp; Nemecek melalui Our World in Data, koefisien sisa Saviestya dkk. (2026).</div>
+  </div></div>
+</section>
+</main>
+<nav>
+  <button class="on" data-t="t-home"><b>⌂</b>Beranda</button>
+  <button data-t="t-menu"><b>☰</b>Menu</button>
+  <button data-t="t-hasil"><b>◎</b>Gramasi</button>
+  <button data-t="t-sisa"><b>▥</b>Sisa</button>
+  <button data-t="t-siklus"><b>↻</b>Siklus</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+// ---------- data (identik dengan uji hitung naskah)
+const ITEMS={ // grp, g/penukar, kkal/P, prot/P, harga Rp/kg, BDD, EF kgCO2e/kg
+ "Nasi":["pokok",100,175,4,7500,1,2.225],
+ "Ayam":["hewani",40,50,7,35571,.65,9.87],"Telur":["hewani",55,75,7,23786,.89,4.67],"Lele":["hewani",40,50,7,26000,.6,13.63],"Bandeng":["hewani",40,50,7,38857,.6,13.63],
+ "Tempe":["nabati",50,75,5,15000,1,3.16],"Tahu":["nabati",110,75,5,8667,1,3.16],
+ "Kubis":["sayur",100,25,1,13167,.9,.51],"Buncis":["sayur",100,25,1,21000,.9,.53],"Wortel":["sayur",100,25,1,15000,.9,.43],"Terong":["sayur",100,25,1,8333,.9,.53],
+ "Pisang":["buah",50,50,0,16500,.75,.86],"Pepaya":["buah",110,50,0,11750,.75,1.05],"Jeruk":["buah",110,50,0,26250,.7,.39],"Semangka":["buah",180,50,0,11750,.6,1.05]};
+const BASEW={pokok:.0589,hewani:.0458,nabati:.1293,sayur:.2956,buah:.1087};
+const DAYS=[["Ayam","Tempe","Kubis","Wortel","Pisang"],["Telur","Tahu","Buncis","Wortel","Pepaya"],["Lele","Tempe","Kubis","Terong","Pepaya"],["Ayam","Tahu","Kubis","Terong","Pepaya"],["Telur","Tempe","Buncis","Terong","Pisang"]];
+const REG={sby:{},timur:{hewani:1.75,nabati:1.3,sayur:1.3,buah:1.3,pokok:1.2},naik:{hewani:1.2,nabati:1.2,sayur:1.2,buah:1.2,pokok:1.2},turun:{hewani:.8,nabati:.8,sayur:.8,buah:.8,pokok:.8}};
+const AKG_E=2225,AKG_P=67.5,FIX_K=90,FIX_C=21143*.01+800;
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>v.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+let W=load("nt_w",{...BASEW}), PRICE=load("nt_p",{}), state={day:0,res:null};
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+function price(n){const it=ITEMS[n];const base=PRICE[n]??(n==="Nasi"?15000:it[4]);const pk=n==="Nasi"?base*.5:base;return pk*((REG[$("region").value]||{})[it[0]]||1)}
+function perG(n){const it=ITEMS[n];return{k:it[2]/it[1],p:it[3]/it[1],c:price(n)/1000/it[5],f:it[6]/1000/it[5],g:it[0]}}
+function evalMenu(m,w=W){let r={ks:FIX_K,ps:0,c:FIX_C,f:0,fw:0,kt:FIX_K*(1-(w.hewani+w.sayur)/2),pt:0,ss:0,st:0,wg:0,cw:0};
+ for(const n in m){const x=m[n];if(!x)continue;const q=perG(n),wi=w[q.g];const c=x*q.c;
+  r.ks+=x*q.k;r.ps+=x*q.p;r.kt+=x*q.k*(1-wi);r.pt+=x*q.p*(1-wi);r.c+=c;r.f+=x*q.f;r.fw+=x*q.f*wi;r.wg+=x*wi;r.cw+=c*wi;
+  if(q.g==="sayur"){r.ss+=x;r.st+=x*(1-wi)}}return r}
+function acuan(d){const[h,nb,s1,s2,b]=d;const m={Nasi:200};m[h]=1.5*ITEMS[h][1];m[nb]=ITEMS[nb][1];m[s1]=(m[s1]||0)+50;m[s2]=(m[s2]||0)+50;m[b]=ITEMS[b][1];return m}
+function targets(){const a=+$("akg").value;return{E:a*AKG_E,EM:(a+.05)*AKG_E,P:a*AKG_P,S:+$("sayurT").value,B:+$("pagu").value}}
+function naive(d){const m=acuan(d),T=targets();for(let k=1;k<2;k+=.005){const mm={};for(const n in m)mm[n]=m[n]*k;const r=evalMenu(mm);if(r.kt>=T.E&&r.st>=T.S&&r.pt>=T.P)return{m:mm,k}}return{m,k:2}}
+function optimise(d){const[h,nb,s1,s2,b]=d,T=targets();const hg=1.5*ITEMS[h][1];let best=null;
+ const ns=ITEMS[nb][1],bs=ITEMS[b][1];
+ const sMin=Math.max(100,T.S/(1-W.sayur));
+ const qn=perG("Nasi"),wn=W.pokok,kN=qn.k*(1-wn),pN=qn.p*(1-wn);
+ for(let st=Math.ceil(sMin);st<=200;st+=1)for(const fr of[1,.75,.5,.25,0])for(let na=1;na<=1.5001;na+=.05)for(let bu=1;bu<=2.0001;bu+=.05){
+  const m={Nasi:0};m[h]=hg;m[nb]=na*ns;m[s1]=(m[s1]||0)+st*fr;m[s2]=(m[s2]||0)+st*(1-fr);m[b]=bu*bs;
+  const r0=evalMenu(m);if(r0.st<T.S)continue;
+  let nasi=Math.max(100,Math.ceil((T.E-r0.kt)/kN),Math.ceil((T.P-r0.pt)/pN));if(nasi>250)continue;
+  m.Nasi=nasi;const r=evalMenu(m);if(r.kt>T.EM||r.c>T.B)continue;
+  if(!best||r.f<best.r.f-1e-9)best={m,r}}
+ return best}
+// ---------- UI
+function fill(sel,arr,v){sel.innerHTML=arr.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("")}
+const of=g=>Object.keys(ITEMS).filter(n=>ITEMS[n][0]===g);
+function setDay(i){state.day=i;const d=DAYS[i];fill($("hew"),of("hewani"),d[0]);fill($("nab"),of("nabati"),d[1]);fill($("s1"),of("sayur"),d[2]);fill($("s2"),of("sayur"),d[3]);fill($("buah"),of("buah"),d[4]);$("mDay").textContent="Hari "+(i+1);renderPrices()}
+function curDay(){return[$("hew").value,$("nab").value,$("s1").value,$("s2").value,$("buah").value]}
+function renderPrices(){const d=["Nasi",...curDay()];$("priceTb").innerHTML=[...new Set(d)].map(n=>`<tr><td>${n}${n==="Nasi"?" (beras)":""}</td><td class="r" style="width:46%"><input type="number" data-p="${n}" value="${PRICE[n]??(n==="Nasi"?15000:ITEMS[n][4])}" step="100"></td></tr>`).join("");
+ document.querySelectorAll("[data-p]").forEach(e=>e.onchange=()=>{PRICE[e.dataset.p]=+e.value;save("nt_p",PRICE)})}
+function run(silent){const d=curDay();const a=evalMenu(acuan(d)),nv=naive(d),o=optimise(d),T=targets();state.res={d,a,nv,o,am:acuan(d)};
+ if(!o){$("gramTb").innerHTML=`<tr><td colspan=3><span class="chip r">Tidak layak</span> Target tidak tercapai dalam pagu Rp${fmt(T.B)}. Turunkan koefisien sisa melalui umpan balik atau sesuaikan pagu daerah.</td></tr>`;$("meters").innerHTML="";$("cmp").innerHTML="";$("labelBox").innerHTML="";home();if(!silent)go("t-hasil");return}
+ const names=[...new Set(Object.keys(state.res.am).concat(Object.keys(o.m)))];
+ $("gramTb").innerHTML=names.map(n=>`<tr><td>${n}</td><td class="r">${fmt(state.res.am[n]||0)} g</td><td class="r"><b>${fmt(o.m[n]||0)} g</b></td></tr>`).join("");
+ $("rTag").textContent="Hari "+(state.day+1);
+ const met=(l,v,t,u,c)=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${l}</span><b style="color:var(--${c})">${fmt(v,0)} ${u} / ${fmt(t,0)}</b></div><div class="bar"><i style="width:${Math.min(100,100*v/t/1.2)}%;background:var(--${c})"></i></div></div>`;
+ $("meters").innerHTML=met("Energi termakan",o.r.kt,T.E,"kkal","green")+met("Protein termakan",o.r.pt,T.P,"g","green")+met("Sayur termakan",o.r.st,T.S,"g","green")+met("Biaya bahan",o.r.c,T.B,"Rp","orange")
+  +`<div class="note">Acuan hanya ${fmt(100*a.kt/T.E,1)}% target energi dan ${fmt(a.st)} g sayur setelah sisa. Nutritool menutup celah dengan emisi ${fmt(o.r.f,2)} kg CO₂e.</div>`;
+ const box=(t,r,c,bad)=>`<div style="border-color:var(--${c})"><span class="muted">${t}</span><b style="color:var(--${c})">Rp${fmt(r.c)}</b>${fmt(r.f,2)} kg CO₂e<br>${fmt(r.wg)} g sisa${bad?`<br><span class="chip r">${bad}</span>`:""}</div>`;
+ $("cmp").innerHTML=box("Acuan",a,"gray",a.kt<T.E?"gizi kurang":"")+box("Tambah porsi",nv.r||evalMenu(nv.m),"orange",evalMenu(nv.m).c>T.B?"lewat pagu":"")+box("Nutritool",o.r,"navy","");
+ const nr=evalMenu(nv.m);$("cmpNote").textContent=`Dibanding tambah porsi (×${fmt(nv.k,2)}), Nutritool menghemat Rp${fmt(nr.c-o.r.c)} dan ${fmt(100*(1-o.r.f/nr.f),1)}% emisi per porsi.`;
+ $("labelBox").innerHTML=`<b>Label takaran · ${$("sppg").value} · Hari ${state.day+1}</b><div class="muted">Takar per porsi siswa SMP</div>`+Object.entries(o.m).filter(e=>e[1]>0.5).map(([n,v])=>`<div style="display:flex;justify-content:space-between"><span>${n}</span><b>${fmt(v)} g</b></div>`).join("");
+ home();if(!silent){go("t-hasil");toast("Gramasi dihitung")}}
+function home(){const r=state.res;if(!r)return;const T=targets();$("hDay").textContent="Hari "+(state.day+1);
+ if(!r.o){$("kE").textContent="—";$("homeNote").textContent="Menu hari ini tidak layak dalam pagu.";return}
+ $("kE").textContent=fmt(100*r.o.r.kt/T.E,0)+"%";$("kS").textContent=fmt(r.o.r.st)+" g";$("kC").textContent="Rp"+fmt(r.o.r.c);$("kF").textContent=fmt(r.o.r.f,2)+" kg";
+ $("homeNote").innerHTML=`Menu acuan memenuhi <b>${fmt(100*r.a.ks/T.E,1)}%</b> target energi saat disajikan, tetapi hanya <b>${fmt(100*r.a.kt/T.E,1)}%</b> setelah sisa.`;
+ const nr=evalMenu(r.nv.m),P=+$("porsi").value;
+ $("scaleTb").innerHTML=`<tr><td>Emisi dihemat</td><td class="r"><b>${fmt((nr.f-r.o.r.f)*P)} kg CO₂e</b></td></tr><tr><td>Biaya dihemat</td><td class="r"><b>Rp${fmt((nr.c-r.o.r.c)*P)}</b></td></tr><tr><td>Sisa berkurang</td><td class="r"><b>${fmt((nr.wg-r.o.r.wg)*P/1000,1)} kg</b></td></tr>`}
+function renderWaste(){const G=["pokok","hewani","nabati","sayur","buah"];const sv=load("nt_in",{});
+ $("wasteTb").innerHTML=G.map(g=>`<tr><td style="text-transform:capitalize">${g}</td><td><input type="number" step="0.1" data-s="${g}" value="${sv[g]?.s??""}" placeholder="kg"></td><td><input type="number" step="0.1" data-w="${g}" value="${sv[g]?.w??""}" placeholder="kg"></td><td class="r" id="pc-${g}">${fmt(100*W[g],1)}%</td></tr>`).join("");
+ $("rapor").innerHTML=G.map(g=>{const v=100*W[g],c=v<20?"green":v<=30?"orange":"red",ch=v<20?"g":v<=30?"o":"r",lb=v<20?"hijau":v<=30?"kuning":"merah";
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="text-transform:capitalize">${g}</span><span><b style="color:var(--${c})">${fmt(v,1)}%</b> <span class="chip ${ch}">${lb}</span></span></div><div class="bar"><i style="width:${Math.min(100,v*2.2)}%;background:var(--${c})"></i></div></div>`}).join("")
+  +`<div class="note">Kelompok kuning dan merah diusulkan revisi resep atau cara olah. Gramasi bulan berikutnya otomatis memakai koefisien terbaru.</div>`}
+function updW(){const G=["pokok","hewani","nabati","sayur","buah"];const sv={};let n=0;
+ G.forEach(g=>{const s=+document.querySelector(`[data-s="${g}"]`).value,w=+document.querySelector(`[data-w="${g}"]`).value;sv[g]={s:s||"",w:w||""};if(s>0&&w>=0&&w<s){W[g]=w/s;n++}});
+ save("nt_w",W);save("nt_in",sv);renderWaste();run(true);toast(n?`${n} koefisien diperbarui`:"Isi kg tersaji dan sisa")}
+function cycle(){const T=targets();let rows="",sum={c:0,f:0,wg:0,ok:0},sa={c:0,f:0};
+ DAYS.forEach((d,i)=>{const o=optimise(d),a=evalMenu(acuan(d));sa.c+=a.c;sa.f+=a.f;
+  if(o){sum.c+=o.r.c;sum.f+=o.r.f;sum.wg+=o.r.wg;sum.ok++}
+  rows+=`<tr><td>H${i+1}</td><td style="font-size:11.5px">${d[0]}, ${d[1]}, ${d[4]}</td><td class="r">${o?"Rp"+fmt(o.r.c):"—"}</td><td class="r">${o?fmt(o.r.f,2):"—"}</td><td class="r">${o?'<span class="chip g">lolos</span>':'<span class="chip r">gagal</span>'}</td></tr>`});
+ $("cycleOut").innerHTML=`<table><thead><tr><th>Hari</th><th>Menu</th><th class="r">Biaya</th><th class="r">kg CO₂e</th><th class="r">Status</th></tr></thead><tbody>${rows}</tbody></table>
+ <div class="note"><b>${sum.ok}/5 hari</b> memenuhi gizi termakan dalam pagu Rp${fmt(T.B)}.${sum.ok?` Rata-rata Rp${fmt(sum.c/sum.ok)} dan ${fmt(sum.f/sum.ok,2)} kg CO₂e per porsi.`:""}</div>`;toast("Siklus dihitung")}
+function go(t){document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id===t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+$("day").innerHTML=DAYS.map((d,i)=>`<option value="${i}">Hari ${i+1} · ${d[0]}</option>`).join("");
+$("day").onchange=e=>{setDay(+e.target.value);run(true)};
+["hew","nab","s1","s2","buah","region"].forEach(id=>$(id).addEventListener("change",()=>{renderPrices()}));
+["pagu","akg","sayurT","porsi"].forEach(id=>$(id).addEventListener("change",()=>run(true)));
+$("sppg").onchange=e=>{$("hdrSppg").textContent=e.target.value;run(true)};
+$("btnRun").onclick=()=>run(false);$("btnUpd").onclick=updW;$("btnReset").onclick=()=>{W={...BASEW};save("nt_w",W);renderWaste();run(true);toast("Koefisien dasar dipakai")};
+$("btnCycle").onclick=cycle;$("btnPrint").onclick=()=>window.print();
+$("btnCsv").onclick=()=>{const r=state.res;if(!r||!r.o)return;const lines=[["komponen","acuan_g","nutritool_g"]].concat(Object.keys(r.o.m).map(n=>[n,(r.am[n]||0).toFixed(0),r.o.m[n].toFixed(0)]));
+ const blob=new Blob([lines.map(l=>l.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`nutritool_hari${state.day+1}.csv`;a.click()};
+setDay(0);renderWaste();run(true);
+const q=new URLSearchParams(location.search).get("tab");if(q)go("t-"+q);
+</script>
+</body>
+</html>
